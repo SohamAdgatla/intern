@@ -3,7 +3,9 @@ import HealthStoryPanel from "../components/HealthStoryPanel";
 import HealthTimeline from "../components/HealthTimeline";
 import LabTrendChart from "../components/LabTrendChart";
 import AIInsightsSection from "../components/dashboard/AIInsightsSection";
+import CarePlanSection from "../components/dashboard/CarePlanSection";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
+import HealthAssistantChat from "../components/HealthAssistantChat";
 import MedicationTracker from "../components/dashboard/MedicationTracker";
 import OverviewSection from "../components/dashboard/OverviewSection";
 import { useAccessibility } from "../context/AccessibilityContext";
@@ -13,7 +15,7 @@ import { useRiskAssessment } from "../hooks/useRiskAssessment";
 import { useTimeline } from "../hooks/useTimeline";
 import { buildDashboardStats } from "../utils/dashboardStats";
 
-export default function Dashboard({ userName, onAddData, onOpenProfile, onLogout }) {
+export default function Dashboard({ userName, onAddData, onOpenProfile, onOpenReports, onLogout }) {
   const timeline = useTimeline({ types: "observation,condition,medication" });
   const healthStory = useHealthStory(24);
   const risk = useRiskAssessment();
@@ -39,6 +41,12 @@ export default function Dashboard({ userName, onAddData, onOpenProfile, onLogout
 
   const isLoading = timeline.loading && !timeline.data;
   const events = timeline.data?.events || [];
+  const patientContext = {
+    latestLabTitle: stats.latestLabTitle,
+    latestLabValue: stats.latestLabValue,
+    riskPercentage: stats.riskPercentage,
+    riskLabel: stats.riskLabel,
+  };
 
   return (
     <>
@@ -57,6 +65,7 @@ export default function Dashboard({ userName, onAddData, onOpenProfile, onLogout
         refreshing={refreshing}
         onAddData={onAddData}
         onOpenProfile={onOpenProfile}
+        onOpenReports={onOpenReports}
         onLogout={onLogout}
       >
         {({ scrollToSection }) => (
@@ -68,12 +77,7 @@ export default function Dashboard({ userName, onAddData, onOpenProfile, onLogout
               onNavigate={scrollToSection}
             />
 
-            <OverviewSection
-              stats={stats}
-              risk={risk}
-              alerts={alerts}
-              onNavigate={scrollToSection}
-            />
+            <CarePlanSection onNavigate={scrollToSection} />
 
             <section id="care-timeline" className="scroll-mt-24">
               <div className="mb-4">
@@ -112,11 +116,13 @@ export default function Dashboard({ userName, onAddData, onOpenProfile, onLogout
             </section>
 
             <section id="medications" className="scroll-mt-24">
-              <MedicationTracker events={events} />
+              <MedicationTracker events={events} onChanged={timeline.reload} />
             </section>
           </div>
         )}
       </DashboardLayout>
+
+      <HealthAssistantChat userName={userName} patientContext={patientContext} />
     </>
   );
 }

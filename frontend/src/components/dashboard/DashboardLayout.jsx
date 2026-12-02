@@ -5,6 +5,7 @@ import DashboardSidebar from "./DashboardSidebar";
 const SECTIONS = [
   { id: "profile", label: "Profile" },
   { id: "overview", label: "Overview" },
+  { id: "care-plan", label: "Care Plan" },
   { id: "care-timeline", label: "Medical Timeline" },
   { id: "lab-trends", label: "Lab Analytics" },
   { id: "ai-insights", label: "AI Insights" },
@@ -21,6 +22,7 @@ export default function DashboardLayout({
   userName,
   onAddData,
   onOpenProfile,
+  onOpenReports,
   onLogout,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -40,6 +42,7 @@ export default function DashboardLayout({
         onNavigate={scrollToSection}
         onAddData={onAddData}
         onOpenProfile={onOpenProfile}
+        onOpenReports={onOpenReports}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />

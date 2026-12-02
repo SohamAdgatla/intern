@@ -3,6 +3,7 @@ import { fetchCurrentUser, logout } from "./api/auth";
 import AddHealthDataPage from "./pages/AddHealthDataPage";
 import Dashboard from "./pages/Dashboard";
 import ProfilePage from "./pages/ProfilePage";
+import ReportsPage from "./pages/ReportsPage";
 
 export default function App() {
   const [page, setPage] = useState("dashboard");
@@ -91,11 +92,21 @@ export default function App() {
     );
   }
 
+  if (page === "reports") {
+    return (
+      <ReportsPage
+        userName={currentUser?.full_name || currentUser?.given_name || currentUser?.username || "Patient"}
+        onBack={() => setPage("dashboard")}
+      />
+    );
+  }
+
   return (
     <Dashboard
       userName={currentUser?.full_name || currentUser?.given_name || currentUser?.username || "Patient"}
       onAddData={() => setPage("add-data")}
       onOpenProfile={() => setPage("profile")}
+      onOpenReports={() => setPage("reports")}
       onLogout={handleLogout}
     />
   );

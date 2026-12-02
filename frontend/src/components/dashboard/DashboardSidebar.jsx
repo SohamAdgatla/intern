@@ -36,7 +36,7 @@ const ICONS = {
   ),
 };
 
-export default function DashboardSidebar({ sections, activeSection, onNavigate, onAddData, onOpenProfile, open }) {
+export default function DashboardSidebar({ sections, activeSection, onNavigate, onAddData, onOpenProfile, onOpenReports, open }) {
   return (
     <aside
       className={`dashboard-sidebar fixed inset-y-0 left-0 z-40 w-64 transform border-r border-clinical-700/20 bg-story-trust text-white transition-transform duration-200 lg:translate-x-0 ${
@@ -60,6 +60,19 @@ export default function DashboardSidebar({ sections, activeSection, onNavigate, 
             >
               {ICONS.profile}
               Profile
+            </button>
+          )}
+
+          {onOpenReports && (
+            <button
+              type="button"
+              onClick={onOpenReports}
+              className="mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-clinical-100 transition-colors hover:bg-white/10"
+            >
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2zm7 1v5h5M9 13h6M9 17h6" />
+              </svg>
+              Medical Reports
             </button>
           )}
 

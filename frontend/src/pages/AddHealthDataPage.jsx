@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import CameraCapture from "../components/CameraCapture";
+import MedicalReportUpload from "../components/MedicalReportUpload";
 import { login, signup } from "../api/auth";
 import { ensureCsrfCookie } from "../api/client";
 import { fetchMeasurementTypes, submitHealthEntry } from "../api/patientInput";
@@ -260,6 +261,8 @@ export default function AddHealthDataPage({
               <CameraCapture onCapture={setImageFile} disabled={submitting} />
             </div>
           </section>
+
+          <MedicalReportUpload />
 
           <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">
             Notes (optional)
